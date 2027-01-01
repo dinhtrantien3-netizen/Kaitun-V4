@@ -39,6 +39,7 @@ function Movement:SetNoClip(enabled)
   if self.NoClipConn then return end
   self.NoClipConn = RunService.Stepped:Connect(function()
     local char = LocalPlayer.Character
+    if not char then return end
     for _, part in ipairs(char:GetDescendants()) do
       if part:IsA("BasePart") and part.CanCollide then
         part.CanCollide = false
@@ -127,9 +128,11 @@ function Movement:MoveToStatic(targetCF, speed, SnapWhenClose)
 
   if not self.ActiveTween or changed then
     self.LastStaticTarget = targetCF
-    playTweenTo(hrp, targetCF)
+    PlayTweenTo(hrp, tarMovem, 200)
     self:SetNoClip(true)
 	  self:SetAntiFall(true, hrp)
   end
   return false
 end
+
+return Movement
