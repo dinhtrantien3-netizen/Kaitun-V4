@@ -8,7 +8,7 @@ local ModuleCache = {}
 
 local function Import(fileName, bustCache)
   -- Nếu đã tải rồi thì trả về luôn
-  if not bustCache or ModuleCache[fileName] then
+  if bustCache or ModuleCache[fileName] then
       return ModuleCache[fileName]
   end
 
@@ -59,10 +59,11 @@ local targetCF = Main_CFrame.NPC
 local startTime = os.clock()
 local arrived = false
 
-while (os.clock - startTime) < 30 do
+while (os.clock() - startTime) < 30 do
   arrived = Movement:MoveToStatic(targetCF, 200, true)
   if arrived then
     print("Đã đến vị trí mục tiêu")
+    break
   end
   task.wait(0.15)
 end
