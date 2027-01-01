@@ -60,7 +60,7 @@ local startTime = os.clock()
 local arrived = false
 
 while (os.clock() - startTime) < 30 do
-  arrived = Movement:MoveToStatic(targetCF, 200, true)
+  arrived = Movement:MoveToStatic(targetCF, 400, true)
   if arrived then
     print("Đã đến vị trí mục tiêu")
     break
