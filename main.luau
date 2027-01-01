@@ -8,7 +8,7 @@ local ModuleCache = {}
 
 local function Import(fileName, bustCache)
   -- Nếu đã tải rồi thì trả về luôn
-  if bustCache and ModuleCache[fileName] then
+  if ModuleCache[fileName] and not bustCache then
       return ModuleCache[fileName]
   end
 
