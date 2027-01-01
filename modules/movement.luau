@@ -128,7 +128,7 @@ function Movement:MoveToStatic(targetCF, speed, SnapWhenClose)
 
   if not self.ActiveTween or changed then
     self.LastStaticTarget = targetCF
-    PlayTweenTo(hrp, tarMovem, 200)
+    PlayTweenTo(hrp, targetCF, 200)
     self:SetNoClip(true)
 	  self:SetAntiFall(true, hrp)
   end
